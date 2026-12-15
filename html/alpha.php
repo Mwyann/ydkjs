@@ -16,6 +16,7 @@ if (isset($_GET['nbplayers'])) {
 <head>
 <meta charset="UTF-8" />
 <title>You Don't Know Jack® ALPHA FR</title>
+<link rel="canonical" href="alpha.php" />
 <link href="css/ydkj.css?v=19" rel="stylesheet"/>
 <script src="js/jquery-4.0.0.min.js" type="text/javascript"></script>
 <script src="js/YDKJ.js?ver=15" type="text/javascript"></script>

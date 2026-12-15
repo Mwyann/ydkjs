@@ -14,6 +14,7 @@ $default_nick = '';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>You Don't Know Jack® ALPHA FR</title>
+    <link rel="canonical" href="joinsession.php" />
     <link href="css/ydkj.css?v=19" rel="stylesheet"/>
     <script src="js/HackTimer.min.js" type="text/javascript"></script>
     <script src="js/jquery-4.0.0.min.js" type="text/javascript"></script>
