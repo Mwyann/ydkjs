@@ -397,6 +397,7 @@ YDKJAnimation.prototype.reset = function(fullreset) {
 YDKJAnimation.prototype.free = function() {
     this.stop();
     this.ended(false);
+    this.clickFunctions = [];
     var gif = this.gif; this.gif = false;
     var js = this.js; this.js = false;
     var audio = this.audio; this.audio = false;

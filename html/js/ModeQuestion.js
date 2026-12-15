@@ -117,7 +117,7 @@ ModeQuestion.prototype.start = function() {
 
     var playerAnswer = function() {
         if ((!thisMode.currentPlayer) && (thisMode.game.players.length == 1)) autoAnswerPlayer1();
-        if (thisMode.currentAns) {
+        if (thisMode.currentAns > 0) {
             clearTimeout(thisMode.timerTimeout);
             thisMode.timerTimeout = 0;
             unregisterTimeOut();
@@ -485,6 +485,7 @@ ModeQuestion.prototype.start = function() {
     };
 
     var timerRunning = function() {
+        if (!thisMode.Timer) return;
         thisMode.Timer.playTimer();
         thisMode.timerTimeout = setTimeout(timerRunning,(anim.length('JingleTimer')-800)/10); // Proportionnel à la durée du jingle !
     };
@@ -744,7 +745,7 @@ ModeQuestion.prototype.start = function() {
 
     anim.ended('SFXPlayerKey', 150, function() {
         this.reset();
-        anim.play('Answer'+thisMode.currentAns);
+        if (thisMode.currentAns > 0) anim.play('Answer'+thisMode.currentAns);
     });
 
     anim.ended('ShowAnswer1', function() {

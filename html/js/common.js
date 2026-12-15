@@ -518,9 +518,12 @@ function checkTextWrds(text,wrds) {
 
 function YDKJTimer(timerType) {
     this.timerType = timerType;
+    this.readyFunctions = [];
+    this.freed = false;
 }
 
 YDKJTimer.prototype.preload = function(resources) {
+    if (this.freed) return;
     this.frames = resources['Common/Timer'+this.timerType+'/Frames'];
     this.animation = new YDKJAnimation(resources['Common/Timer'+this.timerType]);
     var thisTimer = this;
@@ -543,13 +546,20 @@ YDKJTimer.prototype.preload = function(resources) {
             thisTimer.animation.play();
         }
     });
+    for (var i = 0; i < this.readyFunctions.length; i++) {
+        this.animation.ready(this.readyFunctions[i]);
+    }
+    this.readyFunctions = [];
 };
 
 YDKJTimer.prototype.ready = function(f) {
-    this.animation.ready(f);
+    if (this.animation) this.animation.ready(f);
+    else if (!this.freed) this.readyFunctions.push(f);
 };
 
 YDKJTimer.prototype.free = function() {
+    this.freed = true;
+    this.readyFunctions = [];
     if (this.animation) this.animation.free();
     this.animation = 0;
 };

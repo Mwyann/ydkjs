@@ -744,10 +744,14 @@ YDKJAPI.prototype.initgame = function() {
             success: function(data, status, xhr) {
                 var newmodedata = data['newmode'];
                 newmode = new YDKJMode(thisAPI.game, newmodedata);
-                ready = 1;
-                for(var i = 0; i < readyfunctions.length; i++) {
-                    readyfunctions[i].call(this,newmode);
-                }
+                var onModeReady = function() {
+                    ready = 1;
+                    for(var i = 0; i < readyfunctions.length; i++) {
+                        readyfunctions[i].call(this,newmode);
+                    }
+                };
+                if (newmode.resourcesready) newmode.resourcesready(onModeReady);
+                else onModeReady();
             },
             error: function (xhr, ajaxOptions, thrownError){
                 //displayLoader(false);

@@ -310,6 +310,7 @@ ModeGibberish.prototype.start = function() {
     };
 
     var pressKey = function(choice) {
+        if (currentpos == 40) return false; // Fin du timer
         if (!choice) return false; // Si on se voit envoyer 0 à cause d'un clic sur un joueur à keycode 0
         if (thisMode.buzzPlayer != 0) return false; // On a déjà un joueur en attente
         if (findKeycode(choice, thisMode.game.players[0].keycode)) thisMode.buzzPlayer = 1; // Joueur 1
